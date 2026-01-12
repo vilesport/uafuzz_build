@@ -1,0 +1,15 @@
+version: "3.8"
+
+services:
+  uafuzz:
+    build: .
+    tty: true
+    stdin_open: true
+    ports:
+      - "1337:1337"
+    volumes:
+      - ./targets:/targets
+      - ./scripts:/scripts
+      - ./uafbench:/uafbench
+      - ./uafuzz:/uafuzz
+      - ~/tools/ida_pro/:/ida
